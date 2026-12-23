@@ -1,0 +1,16 @@
+# data and model outputs live in the data folder, never in git
+*.parquet
+*.npz
+*.npy
+*.nc
+*.csv
+*.zip
+*.gz
+*.tif
+*.pt
+*.safetensors
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+/notebooks/results
+/data/

@@ -1,0 +1,40 @@
+[project]
+name = "industrial-pollution-episode-detection"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "cdsapi>=0.7",
+    "imagecodecs>=2026.3.6",
+    "matplotlib>=3.11.2",
+    "momentfm>=0.1.4",
+    "netcdf4>=1.7.5.1.post1",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "scikit-learn>=1.9.1",
+    "tifffile>=2026.3.3",
+    "torch>=2.11.0",
+    "xarray>=2026.9.0",
+    "xlrd>=2.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.17.2",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.uv]
+# momentfm 0.1.4 pins numpy 1.25 / transformers 4.33 / hub 0.24 (no Python 3.13 wheels); its T5 code runs on current versions
+override-dependencies = ["numpy>=2", "transformers>=4.46,<5", "huggingface-hub>=0.26,<1"]
